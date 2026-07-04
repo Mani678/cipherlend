@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-ink-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-ash font-body antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(79, 209, 197, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 10%, rgba(201, 169, 97, 0.06), transparent);
+  }
+  ::selection {
+    background: rgba(79, 209, 197, 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid #4fd1c5;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-ink-surface/70 backdrop-blur-xl border border-ink-border rounded-2xl shadow-panel;
+  }
+  .glass-panel-raised {
+    @apply glass-panel hover:bg-ink-raised/70 transition-colors duration-300;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cipher text-ink font-display font-semibold px-6 py-3 text-sm transition-all duration-300 hover:shadow-cipher hover:bg-cipher/90 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-border bg-transparent text-ash font-display font-medium px-6 py-3 text-sm transition-all duration-300 hover:border-cipher/50 hover:text-cipher active:scale-[0.98];
+  }
+  .eyebrow {
+    @apply text-xs font-mono uppercase tracking-[0.2em] text-cipher/80;
+  }
+  .field-label {
+    @apply text-sm font-medium text-ash-muted mb-2 block;
+  }
+  .field-input {
+    @apply w-full rounded-xl bg-ink border border-ink-border px-4 py-3 text-ash font-mono text-sm placeholder:text-ash-faint focus:border-cipher/60 focus:ring-1 focus:ring-cipher/40 transition-colors outline-none;
+  }
+}
+
+@layer utilities {
+  .text-gradient-cipher {
+    background: linear-gradient(120deg, #4fd1c5 0%, #e6e9ef 55%, #c9a961 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shimmer-bg {
+    background: linear-gradient(90deg, transparent, rgba(79, 209, 197, 0.15), transparent);
+    background-size: 200% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
